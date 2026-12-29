@@ -24,7 +24,7 @@
         window.addEventListener('afterprint',  function () { vp.setAttribute('content', layoutContent); });
       })();
     </script>
-    <title>Legacy Line Charts v64.5</title>
+    <title>Legacy Line Charts v64.6</title>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.23.10/babel.min.js"></script>
@@ -7735,7 +7735,23 @@
                     size: 8.5in 11in;
                     margin: 0.3125in;
                   }
-                  
+
+                  /* v64.6: iOS Safari print override. The width=760 viewport we use for the
+                     on-screen phone view causes iOS to scale print layout by ~7%, pushing each
+                     printable page just past its 11in bound and spilling to a second physical
+                     sheet (user reports 4 sheets instead of 2). Forcing html/body to the exact
+                     print content width during print neutralizes the viewport-based scaling.
+                     -webkit-text-size-adjust:100% also prevents iOS from auto-boosting text
+                     sizes when the layout viewport differs from the device width. Desktop print
+                     is unaffected — these are already the effective dimensions there. */
+                  html, body {
+                    width: 7.875in !important;
+                    max-width: 7.875in !important;
+                    margin: 0 auto !important;
+                    padding: 0 !important;
+                    -webkit-text-size-adjust: 100% !important;
+                  }
+
                   * {
                     box-sizing: border-box !important;
                   }
