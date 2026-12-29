@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legacy Line Charts v64.4</title>
+    <!-- v64.5: viewport locked to the page's design width (7.875in content area ≈ 760px) so phones
+         render the full desktop layout and scale it down to the physical screen, instead of
+         squeezing the 3-column grid into 390px (which triggered the name auto-shrink). Coaches
+         pinch-zoom into a card for detail; whole-page glance stays identical to desktop. -->
+    <meta name="viewport" content="width=760">
+    <title>Legacy Line Charts v64.5</title>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.23.10/babel.min.js"></script>
