@@ -7,6 +7,23 @@
          squeezing the 3-column grid into 390px (which triggered the name auto-shrink). Coaches
          pinch-zoom into a card for detail; whole-page glance stays identical to desktop. -->
     <meta name="viewport" content="width=760">
+    <script>
+      // v64.5: on-screen, the viewport above forces the mobile browser to render at 760px wide
+      // so the phone sees the same layout as desktop. But iOS Safari also uses the layout
+      // viewport to compose printed pages — and 760px is larger than the 7.875in print content
+      // width, so each printable page scales up and spills onto a second physical sheet.
+      // Fix: swap the viewport back to device-width just before printing, restore afterward.
+      // Desktop browsers ignore the viewport meta tag for print entirely, so this is a pure
+      // mobile-only fix — computer print behavior is untouched.
+      (function () {
+        var vp = document.querySelector('meta[name="viewport"]');
+        if (!vp) return;
+        var layoutContent = vp.getAttribute('content');
+        var printContent  = 'width=device-width, initial-scale=1.0';
+        window.addEventListener('beforeprint', function () { vp.setAttribute('content', printContent);  });
+        window.addEventListener('afterprint',  function () { vp.setAttribute('content', layoutContent); });
+      })();
+    </script>
     <title>Legacy Line Charts v64.5</title>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -4954,13 +4971,13 @@
                   )}
                 </div>
                 
-                <div style={{ 
+                <div style={{
                   width: '67.5%',
                   paddingLeft: '4px',
                   paddingRight: '4px',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'flex-start',
+                  justifyContent: 'flex-end',   /* v64.5: bottom-justify the name + info + stats stack */
                   gap: '0px'
                 }}>
                   <div 
